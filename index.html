@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>DSE 範文語譯 — 字詞練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════ */
+:root {
+  /* warm paper palette */
+  --bg:        #f6f1eb;
+  --bg-warm:   #efe8df;
+  --bg-card:   #faf7f3;
+  --bg-deep:   #e8dfd4;
+
+  --ink:       #2c2520;
+  --ink-soft:  #5c524a;
+  --ink-faint: #9a8e83;
+
+  --accent:    #b4453a;
+  --accent-light: #d4716a;
+  --accent-bg: #fdf0ee;
+
+  --gold:      #c4943a;
+  --gold-bg:   #fdf6ea;
+
+  --teal:      #2a7c6f;
+  --teal-bg:   #edf7f5;
+
+  --correct:   #2a7c4f;
+  --correct-bg:#edf7f0;
+  --wrong:     #b4453a;
+  --wrong-bg:  #fdf0ee;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 3px rgba(44,37,32,.06);
+  --shadow-md: 0 4px 16px rgba(44,37,32,.08);
+  --shadow-lg: 0 8px 32px rgba(44,37,32,.12);
+
+  --font-display: 'Noto Serif TC', serif;
+  --font-body:    'Noto Sans TC', sans-serif;
+
+  --transition: .25s cubic-bezier(.22,1,.36,1);
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* subtle texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════ */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* ═══════════════════════════════════════
+   HEADER
+   ═══════════════════════════════════════ */
+.header {
+  padding: 40px 0 24px;
+  text-align: left;
+}
+
+.header-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.header h1 span {
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════
+   HOME SCREEN
+   ═══════════════════════════════════════ */
+.home-screen { animation: fadeUp .5s var(--transition) both; }
+
+.stats-bar {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0 32px;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid rgba(44,37,32,.06);
+  border-radius: 100px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.stat-pill .num {
+  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+
+.stat-pill.accent .num { color: var(--accent); }
+.stat-pill.teal .num   { color: var(--teal); }
+.stat-pill.gold .num   { color: var(--gold); }
+
+.section-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink-faint);
+  margin-bottom: 14px;
+  padding-left: 2px;
+}
+
+.essay-grid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.essay-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1px solid rgba(44,37,32,.05);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.essay-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(44,37,32,.1);
+}
+
+.essay-card:active {
+  transform: translateY(0);
+}
+
+.essay-num {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-bg);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.essay-info { flex: 1; min-width: 0; }
+
+.essay-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.essay-meta {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.essay-arrow {
+  color: var(--ink-faint);
+  font-size: 18px;
+  transition: transform var(--transition);
+}
+
+.essay-card:hover .essay-arrow { transform: translateX(3px); }
+
+.essay-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--teal);
+  border-radius: 0 2px 0 0;
+  transition: width .6s cubic-bezier(.22,1,.36,1);
+}
+
+/* Start All Button */
+.start-all-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-bottom: 48px;
+}
+
+.start-all-btn:hover {
+  background: #1a1510;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.start-all-btn:active { transform: translateY(0); }
+
+/* ═══════════════════════════════════════
+   QUIZ SCREEN
+   ═══════════════════════════════════════ */
+.quiz-screen {
+  display: none;
+  animation: fadeUp .4s var(--transition) both;
+}
+
+.quiz-screen.active { display: block; }
+.home-screen.hidden { display: none; }
+
+/* Top bar */
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 8px 12px 8px 0;
+  transition: color var(--transition);
+}
+
+.back-btn:hover { color: var(--ink); }
+
+.quiz-counter {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+.quiz-counter .current { color: var(--accent); }
+
+/* Progress bar */
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-deep);
+  border-radius: 4px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width .5s cubic-bezier(.22,1,.36,1);
+}
+
+/* Essay badge */
+.essay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--gold-bg);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+/* Question sentence */
+.question-area {
+  margin-bottom: 32px;
+}
+
+.sentence-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+  font-weight: 600;
+  line-height: 2;
+  color: var(--ink);
+}
+
+.sentence-text .highlight-word {
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border-bottom: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.question-prompt {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 16px;
+  font-weight: 400;
+}
+
+/* Options */
+.options-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1.5px solid rgba(44,37,32,.08);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink);
+  text-align: left;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.option-btn:hover:not(.disabled) {
+  border-color: rgba(44,37,32,.18);
+  background: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.option-btn:active:not(.disabled) { transform: translateY(0); }
+
+.option-label {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  background: var(--bg-deep);
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.option-text {
+  flex: 1;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Option states */
+.option-btn.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+}
+.option-btn.correct .option-label {
+  background: var(--correct);
+  color: #fff;
+}
+
+.option-btn.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong);
+}
+.option-btn.wrong .option-label {
+  background: var(--wrong);
+  color: #fff;
+}
+
+.option-btn.reveal-correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+  border-style: dashed;
+}
+.option-btn.reveal-correct .option-label {
+  background: var(--correct);
+  color: #fff;
+}
+
+.option-btn.disabled {
+  pointer-events: none;
+  opacity: .55;
+}
+.option-btn.correct.disabled,
+.option-btn.wrong.disabled,
+.option-btn.reveal-correct.disabled { opacity: 1; }
+
+/* Explanation card */
+.explanation {
+  display: none;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid rgba(44,37,32,.06);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  animation: fadeUp .35s var(--transition) both;
+}
+
+.explanation.show { display: block; }
+
+.explanation-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.explanation-icon {
+  font-size: 18px;
+}
+
+.explanation-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.explanation-body {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.explanation-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.explanation-body .word-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--accent-bg);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 4px 2px;
+}
+
+.explanation-body .meaning-box {
+  display: inline-flex;
+  padding: 4px 10px;
+  background: var(--teal-bg);
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--teal);
+  margin: 4px 2px;
+}
+
+/* Next button */
+.next-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 18px;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-bottom: 40px;
+}
+
+.next-btn.show { display: flex; }
+.next-btn:hover { background: #1a1510; transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.next-btn:active { transform: translateY(0); }
+
+/* ═══════════════════════════════════════
+   RESULT SCREEN
+   ═══════════════════════════════════════ */
+.result-screen {
+  display: none;
+  text-align: center;
+  padding: 60px 0;
+  animation: fadeUp .5s var(--transition) both;
+}
+
+.result-screen.active { display: block; }
+
+.result-score-ring {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 28px;
+  position: relative;
+}
+
+.result-score-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.result-score-ring .track {
+  fill: none;
+  stroke: var(--bg-deep);
+  stroke-width: 8;
+}
+
+.result-score-ring .fill {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 408;
+  stroke-dashoffset: 408;
+  transition: stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1) .3s;
+}
+
+.result-score-ring .score-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-score-ring .score-num {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.result-score-ring .score-unit {
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.result-subtitle {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 36px;
+  line-height: 1.5;
+}
+
+.result-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.result-btn {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+}
+
+.result-btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.result-btn.primary:hover {
+  background: #1a1510;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.result-btn.secondary {
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1.5px solid rgba(44,37,32,.1);
+}
+
+.result-btn.secondary:hover {
+  border-color: rgba(44,37,32,.2);
+  transform: translateY(-1px);
+}
+
+/* Wrong answers review */
+.wrong-review {
+  margin-top: 36px;
+  text-align: left;
+}
+
+.wrong-review-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 14px;
+  padding-left: 2px;
+}
+
+.wrong-item {
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: 1px solid rgba(44,37,32,.05);
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+}
+
+.wrong-item-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.wrong-item-meaning {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.shake { animation: shake .35s ease; }
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.pop { animation: pop .3s ease; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 480px) {
+  .app { padding: 0 16px; }
+  .header { padding: 28px 0 18px; }
+  .option-btn { padding: 15px 16px; }
+  .explanation { padding: 20px; }
+  .stats-bar { flex-wrap: wrap; }
+}
+
+/* Hover only on pointer devices */
+@media (hover: none) {
+  .essay-card:hover { transform: none; box-shadow: none; }
+  .option-btn:hover:not(.disabled) { transform: none; box-shadow: none; }
+}
+
+/* safe area for notched phones */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .next-btn, .start-all-btn, .result-btn:last-child {
+    margin-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- HOME SCREEN -->
+  <div class="home-screen" id="homeScreen">
+    <header class="header">
+      <div class="header-label">DSE 中文 · 十二篇範文</div>
+      <h1>字詞語譯<span>練習</span></h1>
+    </header>
+
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-pill accent"><span class="num" id="statTotal">0</span> 題目</div>
+      <div class="stat-pill teal"><span class="num" id="statCorrect">0</span> 答對</div>
+      <div class="stat-pill gold"><span class="num" id="statRate">0%</span> 正確率</div>
+    </div>
+
+    <div class="section-label">選擇篇章</div>
+    <div class="essay-grid" id="essayGrid"></div>
+
+    <button class="start-all-btn" id="startAllBtn" onclick="startQuiz('all')">
+      全部範文隨機練習 →
+    </button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="quiz-screen" id="quizScreen">
+    <div class="quiz-top">
+      <button class="back-btn" onclick="goHome()">← 返回</button>
+      <div class="quiz-counter"><span class="current" id="qCurrent">1</span> / <span id="qTotal">10</span></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="essay-badge" id="essayBadge"></div>
+
+    <div class="question-area">
+      <div class="sentence-text" id="sentenceText"></div>
+      <div class="question-prompt">以上標紅字詞的意思是？</div>
+    </div>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <div class="explanation" id="explanation">
+      <div class="explanation-header">
+        <span class="explanation-icon">📖</span>
+        <span class="explanation-title">知識點</span>
+      </div>
+      <div class="explanation-body" id="explanationBody"></div>
+    </div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一題 →</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-score-ring">
+      <svg viewBox="0 0 140 140">
+        <circle class="track" cx="70" cy="70" r="65"/>
+        <circle class="fill" id="scoreRing" cx="70" cy="70" r="65"/>
+      </svg>
+      <div class="score-text">
+        <div class="score-num" id="scoreNum">0</div>
+        <div class="score-unit">正確率</div>
+      </div>
+    </div>
+
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-subtitle" id="resultSubtitle"></div>
+
+    <div class="wrong-review" id="wrongReview" style="display:none">
+      <div class="wrong-review-title">需要加強的字詞</div>
+      <div id="wrongList"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="result-btn primary" id="retryBtn" onclick="retryWrong()">重溫答錯的題目</button>
+      <button class="result-btn secondary" onclick="goHome()">返回選擇篇章</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA — 九篇範文字詞語譯
+   ═══════════════════════════════════════ */
+const ESSAYS = [
+  {
+    id: 1,
+    title: "勸學",
+    author: "荀子",
+    paragraphs: [
+      {
+        text: "君子曰：學不可以已。",
+        words: []
+      },
+      {
+        text: "青，取之於藍，而青於藍；冰，水為之，而寒於水。木直中繩，輮以為輪，其曲中規；雖有槁暴、不復挺者，輮使之然也。",
+        words: [
+          { word: "輮", meaning: "用火烤使彎曲", sentence: "木直中繩，{輮}以為輪" }
+        ]
+      },
+      {
+        text: "故木受繩則直，金就礪則利，君子博學而日參省乎己，則知明而行無過矣。",
+        words: [
+          { word: "知明", meaning: "心智清明", sentence: "則{知明}而行無過矣" }
+        ]
+      },
+      {
+        text: "吾嘗終日而思矣，不如須臾之所學也。",
+        words: []
+      },
+      {
+        text: "登高而招，臂非加長也，而見者遠。順風而呼，聲非加疾也，而聞者彰。",
+        words: [
+          { word: "疾", meaning: "宏亮", sentence: "聲非加{疾}也，而聞者彰" },
+          { word: "彰", meaning: "清晰", sentence: "聲非加疾也，而聞者{彰}" }
+        ]
+      },
+      {
+        text: "假輿馬者，非利足也，而致千里；假舟楫者，非能水也，而絕江河。",
+        words: [
+          { word: "輿", meaning: "車", sentence: "假{輿}馬者，非利足也" },
+          { word: "利", meaning: "擅長", sentence: "非{利}足也，而致千里" },
+          { word: "能", meaning: "擅長", sentence: "非{能}水也，而絕江河" },
+          { word: "絕", meaning: "橫渡", sentence: "非能水也，而{絕}江河" }
+        ]
+      },
+      {
+        text: "君子生非異也，善假於物也。",
+        words: []
+      },
+      {
+        text: "積土成山，風雨興焉；積水成淵，蛟龍生焉；積善成德，而神明自得，聖心備焉。",
+        words: [
+          { word: "興", meaning: "興發", sentence: "積土成山，風雨{興}焉" },
+          { word: "淵", meaning: "深水之處", sentence: "積水成{淵}，蛟龍生焉" },
+          { word: "神明", meaning: "超凡的智慧", sentence: "積善成德，而{神明}自得" },
+          { word: "備", meaning: "完備", sentence: "聖心{備}焉" }
+        ]
+      },
+      {
+        text: "故不積跬步，無以至千里；不積小流，無以成江海。",
+        words: [
+          { word: "跬步", meaning: "半步", sentence: "故不積{跬步}，無以至千里" }
+        ]
+      },
+      {
+        text: "騏驥一躍，不能十步；駑馬十駕，功在不舍。",
+        words: [
+          { word: "騏驥", meaning: "駿馬", sentence: "{騏驥}一躍，不能十步" },
+          { word: "駑馬", meaning: "劣馬", sentence: "{駑馬}十駕，功在不舍" }
+        ]
+      },
+      {
+        text: "鍥而舍之，朽木不折；鍥而不舍，金石可鏤。",
+        words: [
+          { word: "鍥", meaning: "雕刻", sentence: "{鍥}而舍之，朽木不折" },
+          { word: "鏤", meaning: "雕刻", sentence: "鍥而不舍，金石可{鏤}" }
+        ]
+      },
+      {
+        text: "螾無爪牙之利，筋骨之強，上食埃土，下飲黃泉，用心一也。",
+        words: [
+          { word: "埃土", meaning: "細土", sentence: "上食{埃土}，下飲黃泉" },
+          { word: "黃泉", meaning: "地底深處的水", sentence: "上食埃土，下飲{黃泉}" }
+        ]
+      },
+      {
+        text: "蟹六跪而二螯，非蛇蟺之穴無可寄託者，用心躁也。",
+        words: [
+          { word: "跪", meaning: "腳", sentence: "蟹六{跪}而二螯" },
+          { word: "螯", meaning: "蟹鉗", sentence: "蟹六跪而二{螯}" },
+          { word: "寄託", meaning: "寄居", sentence: "非蛇蟺之穴無可{寄託}者" },
+          { word: "躁", meaning: "浮躁", sentence: "用心{躁}也" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "師說",
+    author: "韓愈",
+    paragraphs: [
+      {
+        text: "古之學者必有師。師者，所以傳道、受業、解惑也。",
+        words: [
+          { word: "受", meaning: "教授", sentence: "師者，所以傳道、{受}業、解惑也" },
+          { word: "業", meaning: "經書課業", sentence: "師者，所以傳道、受{業}、解惑也" }
+        ]
+      },
+      {
+        text: "生乎吾前，其聞道也，固先乎吾，吾從而師之。",
+        words: [
+          { word: "乎", meaning: "於", sentence: "生{乎}吾前，其聞道也" },
+          { word: "聞", meaning: "懂得", sentence: "其{聞}道也，固先乎吾" },
+          { word: "固", meaning: "本來", sentence: "其聞道也，{固}先乎吾" },
+          { word: "師", meaning: "學習", sentence: "吾從而{師}之" }
+        ]
+      },
+      {
+        text: "吾師道也，夫庸知其年之先後生於吾乎？",
+        words: [
+          { word: "庸", meaning: "難道", sentence: "夫{庸}知其年之先後生於吾乎" }
+        ]
+      },
+      {
+        text: "嗟乎！師道之不傳也久矣！",
+        words: [
+          { word: "師道", meaning: "從師學習的風氣", sentence: "{師道}之不傳也久矣" }
+        ]
+      },
+      {
+        text: "古之聖人，其出人也遠矣，猶且從師而問焉。",
+        words: [
+          { word: "出", meaning: "超越", sentence: "其{出}人也遠矣" },
+          { word: "猶且", meaning: "尚且", sentence: "{猶且}從師而問焉" }
+        ]
+      },
+      {
+        text: "今之眾人，其下聖人也亦遠矣，而恥學於師。",
+        words: [
+          { word: "下", meaning: "低於", sentence: "其{下}聖人也亦遠矣" }
+        ]
+      },
+      {
+        text: "聖人之所以為聖，愚人之所以為愚，其皆出於此乎！",
+        words: [
+          { word: "其", meaning: "大概", sentence: "{其}皆出於此乎" }
+        ]
+      },
+      {
+        text: "愛其子，擇師而教之；於其身也，則恥師焉。",
+        words: [
+          { word: "身", meaning: "自身", sentence: "於其{身}也，則恥師焉" }
+        ]
+      },
+      {
+        text: "彼童子之師，授之書而習其句讀者。",
+        words: [
+          { word: "習", meaning: "教授", sentence: "授之書而{習}其句讀者" },
+          { word: "句讀", meaning: "文辭停頓處", sentence: "授之書而習其{句讀}者" }
+        ]
+      },
+      {
+        text: "巫、醫、樂師、百工之人，不恥相師。",
+        words: [
+          { word: "相", meaning: "互相", sentence: "不恥{相}師" }
+        ]
+      },
+      {
+        text: "位卑則足羞，官盛則近諛。",
+        words: [
+          { word: "足", meaning: "值得", sentence: "位卑則{足}羞" },
+          { word: "盛", meaning: "顯赫", sentence: "官{盛}則近諛" },
+          { word: "近", meaning: "近乎", sentence: "官盛則{近}諛" },
+          { word: "諛", meaning: "奉承", sentence: "官盛則近{諛}" }
+        ]
+      },
+      {
+        text: "師道之不復，可知矣。",
+        words: [
+          { word: "復", meaning: "恢復", sentence: "師道之不{復}，可知矣" }
+        ]
+      },
+      {
+        text: "君子不齒，今其智乃反不能及。",
+        words: [
+          { word: "不齒", meaning: "不屑", sentence: "君子{不齒}" },
+          { word: "智", meaning: "才智", sentence: "今其{智}乃反不能及" },
+          { word: "乃", meaning: "竟然", sentence: "今其智{乃}反不能及" }
+        ]
+      },
+      {
+        text: "聖人無常師，孔子師郯子、萇弘、師襄、老聃。",
+        words: [
+          { word: "常", meaning: "固定", sentence: "聖人無{常}師" }
+        ]
+      },
+      {
+        text: "是故弟子不必不如師，師不必賢於弟子。",
+        words: [
+          { word: "不必", meaning: "不一定", sentence: "師{不必}賢於弟子" },
+          { word: "賢", meaning: "高明", sentence: "師不必{賢}於弟子" }
+        ]
+      },
+      {
+        text: "聞道有先後，術業有專攻，如是而已。",
+        words: [
+          { word: "術業", meaning: "學術技藝", sentence: "{術業}有專攻，如是而已" }
+        ]
+      },
+      {
+        text: "李氏子蟠，年十七，好古文，六藝經傳，皆通習之，不拘於時，學於余。",
+        words: [
+          { word: "通", meaning: "全部", sentence: "六藝經傳，皆{通}習之" },
+          { word: "拘", meaning: "拘束", sentence: "不{拘}於時" }
+        ]
+      },
+      {
+        text: "余嘉其能行古道，作《師說》以貽之。",
+        words: [
+          { word: "嘉", meaning: "嘉許", sentence: "余{嘉}其能行古道" },
+          { word: "古道", meaning: "從師之道", sentence: "余嘉其能行{古道}" },
+          { word: "貽", meaning: "送", sentence: "作《師說》以{貽}之" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "廉頗藺相如列傳",
+    author: "司馬遷",
+    paragraphs: [
+      {
+        text: "廉頗為趙將伐齊，大破之，取陽晉，拜為上卿。",
+        words: [
+          { word: "拜", meaning: "授予", sentence: "{拜}為上卿，以勇氣聞於諸侯" }
+        ]
+      },
+      {
+        text: "藺相如者，趙人也，為趙宦者令繆賢舍人。",
+        words: [
+          { word: "令", meaning: "頭目", sentence: "為趙宦者{令}繆賢舍人" }
+        ]
+      },
+      {
+        text: "秦昭王聞之，使人遺趙王書，願以十五城請易璧。",
+        words: [
+          { word: "遺", meaning: "送給", sentence: "使人{遺}趙王書" }
+        ]
+      },
+      {
+        text: "欲予秦，秦城恐不可得，徒見欺。",
+        words: [
+          { word: "徒", meaning: "白白地", sentence: "{徒}見欺" }
+        ]
+      },
+      {
+        text: "臣嘗有罪，竊計欲亡走燕。",
+        words: [
+          { word: "竊計", meaning: "私下打算", sentence: "{竊計}欲亡走燕" }
+        ]
+      },
+      {
+        text: "寧許以負秦曲。",
+        words: [
+          { word: "許", meaning: "答應", sentence: "寧{許}以負秦曲" },
+          { word: "負", meaning: "背負", sentence: "寧許以{負}秦曲" }
+        ]
+      },
+      {
+        text: "王必無人，臣願奉璧往使。",
+        words: [
+          { word: "必", meaning: "假如", sentence: "王{必}無人，臣願奉璧往使" }
+        ]
+      },
+      {
+        text: "相如奉璧奏秦王。",
+        words: [
+          { word: "奏", meaning: "奉上", sentence: "相如奉璧{奏}秦王" }
+        ]
+      },
+      {
+        text: "璧有瑕，請指示王。",
+        words: [
+          { word: "指示", meaning: "指出並展示", sentence: "璧有瑕，請{指示}王" }
+        ]
+      },
+      {
+        text: "相如因持璧卻立，倚柱，怒髮上衝冠。",
+        words: [
+          { word: "卻", meaning: "倒退", sentence: "相如因持璧{卻}立" }
+        ]
+      },
+      {
+        text: "秦貪，負其彊，以空言求璧。",
+        words: [
+          { word: "負", meaning: "恃著", sentence: "秦貪，{負}其彊，以空言求璧" },
+          { word: "彊", meaning: "強", sentence: "負其{彊}，以空言求璧" }
+        ]
+      },
+      {
+        text: "於是趙王乃齋戒五日，使臣奉璧，拜送書於庭。何者？嚴大國之威以修敬也。",
+        words: [
+          { word: "嚴", meaning: "敬畏", sentence: "{嚴}大國之威以修敬也" }
+        ]
+      },
+      {
+        text: "今臣至，大王見臣列觀，禮節甚倨。",
+        words: [
+          { word: "倨", meaning: "傲慢", sentence: "禮節甚{倨}" }
+        ]
+      },
+      {
+        text: "大王必欲急臣，臣頭今與璧俱碎於柱矣！",
+        words: [
+          { word: "急", meaning: "逼迫", sentence: "大王必欲{急}臣" }
+        ]
+      },
+      {
+        text: "相如持其璧睨柱，欲以擊柱。",
+        words: [
+          { word: "睨", meaning: "斜視", sentence: "相如持其璧{睨}柱" }
+        ]
+      },
+      {
+        text: "乃辭謝固請，召有司案圖。",
+        words: [
+          { word: "辭謝", meaning: "道歉", sentence: "乃{辭謝}固請" },
+          { word: "逆", meaning: "觸犯", sentence: "以一璧之故{逆}彊秦之驩" },
+          { word: "驩", meaning: "歡心", sentence: "逆彊秦之{驩}" }
+        ]
+      },
+      {
+        text: "舍相如廣成傳。",
+        words: [
+          { word: "舍", meaning: "安置", sentence: "{舍}相如廣成傳" }
+        ]
+      },
+      {
+        text: "乃使其從者衣褐，懷其璧，從徑道亡，歸璧於趙。",
+        words: [
+          { word: "褐", meaning: "粗布", sentence: "乃使其從者衣{褐}" }
+        ]
+      },
+      {
+        text: "秦自繆公以來二十餘君，未嘗有堅明約束者也。",
+        words: [
+          { word: "堅明約束", meaning: "信守承諾", sentence: "未嘗有{堅明約束}者也" }
+        ]
+      },
+      {
+        text: "臣誠恐見欺於王而負趙，故令人持璧歸，間至趙矣。",
+        words: [
+          { word: "間", meaning: "間道", sentence: "故令人持璧歸，{間}至趙矣" }
+        ]
+      },
+      {
+        text: "唯大王與羣臣孰計議之！",
+        words: [
+          { word: "孰", meaning: "仔細", sentence: "唯大王與羣臣{孰}計議之" }
+        ]
+      },
+      {
+        text: "秦王與羣臣相視而嘻。左右或欲引相如去。",
+        words: [
+          { word: "嘻", meaning: "又驚又憤怒", sentence: "秦王與羣臣相視而{嘻}" },
+          { word: "或", meaning: "有人", sentence: "左右{或}欲引相如去" }
+        ]
+      },
+      {
+        text: "卒廷見相如，畢禮而歸之。",
+        words: [
+          { word: "卒", meaning: "終於", sentence: "{卒}廷見相如，畢禮而歸之" }
+        ]
+      },
+      {
+        text: "其後秦伐趙，拔石城。",
+        words: [
+          { word: "拔", meaning: "攻取", sentence: "其後秦伐趙，{拔}石城" }
+        ]
+      },
+      {
+        text: "王行，度道里會遇之禮畢，還，不過三十日。",
+        words: [
+          { word: "度", meaning: "估計", sentence: "王行，{度}道里會遇之禮畢" }
+        ]
+      },
+      {
+        text: "左右欲刃相如，相如張目叱之，左右皆靡。",
+        words: [
+          { word: "叱", meaning: "呵斥", sentence: "相如張目{叱}之" },
+          { word: "靡", meaning: "害怕退卻", sentence: "左右皆{靡}" }
+        ]
+      },
+      {
+        text: "於是秦王不懌，為一擊缻。相如顧召趙御史書。",
+        words: [
+          { word: "懌", meaning: "高興", sentence: "秦王不{懌}" },
+          { word: "顧", meaning: "回頭", sentence: "相如{顧}召趙御史書" }
+        ]
+      },
+      {
+        text: "相如引車避匿。",
+        words: [
+          { word: "引", meaning: "調轉方向", sentence: "相如{引}車避匿" }
+        ]
+      },
+      {
+        text: "臣等不肖，請辭去。",
+        words: [
+          { word: "不肖", meaning: "不才", sentence: "臣等{不肖}，請辭去" }
+        ]
+      },
+      {
+        text: "藺相如固止之。",
+        words: [
+          { word: "固", meaning: "堅決", sentence: "藺相如{固}止之" }
+        ]
+      },
+      {
+        text: "相如雖駑，獨畏廉將軍哉？",
+        words: [
+          { word: "駑", meaning: "拙劣", sentence: "相如雖{駑}，獨畏廉將軍哉" }
+        ]
+      },
+      {
+        text: "顧吾念之，彊秦之所以不敢加兵於趙者，徒以吾兩人在也。",
+        words: [
+          { word: "顧", meaning: "但是", sentence: "{顧}吾念之" }
+        ]
+      },
+      {
+        text: "吾所以為此者，以先國家之急而後私讎也。",
+        words: [
+          { word: "讎", meaning: "仇", sentence: "以先國家之急而後私{讎}也" }
+        ]
+      },
+      {
+        text: "廉頗聞之，肉袒負荊，因賓客至藺相如門謝罪。",
+        words: [
+          { word: "因", meaning: "憑著", sentence: "{因}賓客至藺相如門謝罪" }
+        ]
+      },
+      {
+        text: "卒相與驩，為刎頸之交。",
+        words: [
+          { word: "卒", meaning: "最終", sentence: "{卒}相與驩，為刎頸之交" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "出師表",
+    author: "諸葛亮",
+    paragraphs: [
+      {
+        text: "先帝創業未半，而中道崩殂。",
+        words: [
+          { word: "創業", meaning: "復興漢室", sentence: "先帝{創業}未半" },
+          { word: "崩殂", meaning: "天子死亡", sentence: "而中道{崩殂}" }
+        ]
+      },
+      {
+        text: "今天下三分，益州疲弊，此誠危急存亡之秋也。",
+        words: [
+          { word: "疲弊", meaning: "人力疲弱、物力困乏", sentence: "益州{疲弊}" },
+          { word: "秋", meaning: "關鍵時刻", sentence: "此誠危急存亡之{秋}也" }
+        ]
+      },
+      {
+        text: "然侍衞之臣，不懈於內；忠志之士，忘身於外者，蓋追先帝之殊遇，欲報之於陛下也。",
+        words: [
+          { word: "然", meaning: "但是", sentence: "{然}侍衞之臣，不懈於內" },
+          { word: "蓋", meaning: "因為", sentence: "{蓋}追先帝之殊遇" }
+        ]
+      },
+      {
+        text: "誠宜開張聖聽，以光先帝遺德，恢弘志士之氣。",
+        words: [
+          { word: "恢弘", meaning: "發揚", sentence: "{恢弘}志士之氣" }
+        ]
+      },
+      {
+        text: "不宜妄自菲薄，引喻失義，以塞忠諫之路也。",
+        words: [
+          { word: "義", meaning: "適宜", sentence: "引喻失{義}" }
+        ]
+      },
+      {
+        text: "宮中、府中，俱為一體，陟罰臧否，不宜異同。",
+        words: [
+          { word: "陟", meaning: "晉升", sentence: "{陟}罰臧否，不宜異同" },
+          { word: "臧", meaning: "善", sentence: "陟罰{臧}否，不宜異同" }
+        ]
+      },
+      {
+        text: "若有作姦犯科，及為忠善者，宜付有司，論其刑賞，以昭陛下平明之治。",
+        words: [
+          { word: "科", meaning: "法律規條", sentence: "若有作姦犯{科}" },
+          { word: "昭", meaning: "彰顯", sentence: "以{昭}陛下平明之治" }
+        ]
+      },
+      {
+        text: "此皆良實，志慮忠純，是以先帝簡拔以遺陛下。",
+        words: [
+          { word: "良實", meaning: "忠良信實", sentence: "此皆{良實}" },
+          { word: "志慮", meaning: "志向心思", sentence: "{志慮}忠純" },
+          { word: "簡拔", meaning: "挑選", sentence: "是以先帝{簡拔}以遺陛下" },
+          { word: "遺", meaning: "給予", sentence: "先帝簡拔以{遺}陛下" }
+        ]
+      },
+      {
+        text: "愚以為宮中之事，事無大小，悉以咨之。",
+        words: [
+          { word: "悉", meaning: "全部", sentence: "{悉}以咨之" }
+        ]
+      },
+      {
+        text: "將軍向寵，性行淑均，曉暢軍事。",
+        words: [
+          { word: "淑均", meaning: "善良公平", sentence: "性行{淑均}" }
+        ]
+      },
+      {
+        text: "每與臣論此事，未嘗不歎息痛恨於桓、靈也。",
+        words: [
+          { word: "痛恨", meaning: "痛心遺憾", sentence: "未嘗不歎息{痛恨}於桓、靈也" }
+        ]
+      },
+      {
+        text: "此悉貞良死節之臣，願陛下親之、信之。",
+        words: [
+          { word: "節", meaning: "節操", sentence: "此悉貞良死{節}之臣" }
+        ]
+      },
+      {
+        text: "臣本布衣，躬耕於南陽。先帝不以臣卑鄙，猥自枉屈。",
+        words: [
+          { word: "卑鄙", meaning: "身份低微、見識短淺", sentence: "先帝不以臣{卑鄙}" },
+          { word: "猥", meaning: "降低身份", sentence: "{猥}自枉屈" }
+        ]
+      },
+      {
+        text: "由是感激，遂許先帝以驅馳。",
+        words: [
+          { word: "許", meaning: "答應", sentence: "遂{許}先帝以驅馳" },
+          { word: "驅馳", meaning: "效力", sentence: "遂許先帝以{驅馳}" }
+        ]
+      },
+      {
+        text: "受命以來，夙夜憂歎，恐託付不效，以傷先帝之明。",
+        words: [
+          { word: "夙", meaning: "早", sentence: "受命以來，{夙}夜憂歎" },
+          { word: "效", meaning: "成果", sentence: "恐託付不{效}" }
+        ]
+      },
+      {
+        text: "庶竭駑鈍，攘除姦凶，興復漢室，還於舊都。",
+        words: [
+          { word: "駑", meaning: "劣馬（喻才能低下）", sentence: "庶竭{駑}鈍" },
+          { word: "攘除", meaning: "驅除", sentence: "{攘除}姦凶" }
+        ]
+      },
+      {
+        text: "至於斟酌損益，進盡忠言。",
+        words: [
+          { word: "斟酌", meaning: "衡量", sentence: "至於{斟酌}損益" }
+        ]
+      },
+      {
+        text: "願陛下託臣以討賊興復之效。",
+        words: [
+          { word: "效", meaning: "任務", sentence: "託臣以討賊興復之{效}" }
+        ]
+      },
+      {
+        text: "不效，則治臣之罪，以告先帝之靈。",
+        words: []
+      },
+      {
+        text: "若無興德之言，則責攸之、禕、允等之慢。",
+        words: [
+          { word: "興", meaning: "發揚", sentence: "若無{興}德之言" },
+          { word: "慢", meaning: "怠慢", sentence: "則責攸之、禕、允等之{慢}" }
+        ]
+      },
+      {
+        text: "陛下亦宜自謀，以諮諏善道，察納雅言，深追先帝遺詔。",
+        words: [
+          { word: "察納", meaning: "考察采納", sentence: "{察納}雅言" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "魚我所欲也",
+    author: "孟子",
+    paragraphs: [
+      {
+        text: "生亦我所欲，所欲有甚於生者，故不為苟得也。",
+        words: [
+          { word: "苟", meaning: "隨便", sentence: "故不為{苟}得也" }
+        ]
+      },
+      {
+        text: "非獨賢者有是心也，人皆有之，賢者能勿喪耳。",
+        words: [
+          { word: "耳", meaning: "而已", sentence: "賢者能勿喪{耳}" }
+        ]
+      },
+      {
+        text: "嘑爾而與之，行道之人弗受。",
+        words: [
+          { word: "嘑爾", meaning: "呼喝", sentence: "{嘑爾}而與之，行道之人弗受" }
+        ]
+      },
+      {
+        text: "蹴爾而與之，乞人不屑也。",
+        words: [
+          { word: "蹴", meaning: "踐踏", sentence: "{蹴}爾而與之，乞人不屑也" }
+        ]
+      },
+      {
+        text: "萬鍾則不辯禮義而受之。萬鍾於我何加焉？",
+        words: [
+          { word: "萬鍾", meaning: "優厚俸祿", sentence: "{萬鍾}則不辯禮義而受之" }
+        ]
+      },
+      {
+        text: "為宮室之美、妻妾之奉、所識窮乏者得我與？",
+        words: [
+          { word: "宮室", meaning: "住所", sentence: "為{宮室}之美" },
+          { word: "奉", meaning: "侍奉", sentence: "妻妾之{奉}" },
+          { word: "得", meaning: "感恩", sentence: "所識窮乏者{得}我與" }
+        ]
+      },
+      {
+        text: "是亦不可以已乎？此之謂失其本心。",
+        words: [
+          { word: "是", meaning: "這些", sentence: "{是}亦不可以已乎" },
+          { word: "已", meaning: "停止", sentence: "是亦不可以{已}乎" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "始得西山宴遊記",
+    author: "柳宗元",
+    paragraphs: [
+      {
+        text: "自余為僇人，居是州，恒惴慄。",
+        words: [
+          { word: "恒", meaning: "經常", sentence: "居是州，{恒}惴慄" },
+          { word: "惴慄", meaning: "驚恐", sentence: "居是州，恒{惴慄}" }
+        ]
+      },
+      {
+        text: "其隙也，則施施而行，漫漫而遊。",
+        words: [
+          { word: "隙", meaning: "空閒", sentence: "其{隙}也，則施施而行" },
+          { word: "施施", meaning: "徐徐", sentence: "則{施施}而行" },
+          { word: "漫漫", meaning: "漫無目的", sentence: "{漫漫}而遊" }
+        ]
+      },
+      {
+        text: "日與其徒上高山，入深林，窮迴溪。",
+        words: [
+          { word: "徒", meaning: "朋友", sentence: "日與其{徒}上高山" },
+          { word: "迴", meaning: "曲折", sentence: "窮{迴}溪" }
+        ]
+      },
+      {
+        text: "到則披草而坐，傾壺而醉。",
+        words: [
+          { word: "披", meaning: "分開", sentence: "到則{披}草而坐" }
+        ]
+      },
+      {
+        text: "醉則更相枕以臥，臥而夢。意有所極，夢亦同趣。",
+        words: [
+          { word: "更相", meaning: "互相", sentence: "醉則{更相}枕以臥" },
+          { word: "枕", meaning: "依靠", sentence: "醉則更相{枕}以臥" },
+          { word: "極", meaning: "到", sentence: "意有所{極}" }
+        ]
+      },
+      {
+        text: "今年九月二十八日，因坐法華西亭，望西山，始指異之。",
+        words: [
+          { word: "指", meaning: "指點", sentence: "望西山，始{指}異之" }
+        ]
+      },
+      {
+        text: "遂命僕過湘江，緣染溪，斫榛莽。",
+        words: [
+          { word: "緣", meaning: "沿着", sentence: "{緣}染溪" },
+          { word: "斫", meaning: "砍伐", sentence: "{斫}榛莽" }
+        ]
+      },
+      {
+        text: "攀援而登，箕踞而遨，則凡數州之土壤，皆在衽席之下。",
+        words: [
+          { word: "箕踞", meaning: "張腿而坐", sentence: "{箕踞}而遨" },
+          { word: "遨", meaning: "遊覽", sentence: "箕踞而{遨}" },
+          { word: "衽席", meaning: "席子", sentence: "皆在{衽席}之下" }
+        ]
+      },
+      {
+        text: "其高下之勢，岈然窪然，若垤若穴。",
+        words: [
+          { word: "岈", meaning: "深峻", sentence: "其高下之勢，{岈}然窪然" },
+          { word: "窪", meaning: "深陷", sentence: "岈然{窪}然" },
+          { word: "垤", meaning: "小土丘", sentence: "若{垤}若穴" }
+        ]
+      },
+      {
+        text: "尺寸千里，攢蹙累積，莫得遯隱。",
+        words: [
+          { word: "攢蹙", meaning: "密集", sentence: "{攢蹙}累積，莫得遯隱" },
+          { word: "遯隱", meaning: "隱藏", sentence: "攢蹙累積，莫得{遯隱}" }
+        ]
+      },
+      {
+        text: "縈青繚白，外與天際，四望如一。",
+        words: [
+          { word: "縈", meaning: "圍繞", sentence: "{縈}青繚白" },
+          { word: "繚", meaning: "圍繞", sentence: "縈青{繚}白" },
+          { word: "際", meaning: "連接", sentence: "外與天{際}" }
+        ]
+      },
+      {
+        text: "然後知是山之特出，不與培塿為類。",
+        words: [
+          { word: "培塿", meaning: "小山丘", sentence: "不與{培塿}為類" }
+        ]
+      },
+      {
+        text: "悠悠乎與顥氣俱，而莫得其涯。",
+        words: [
+          { word: "顥氣", meaning: "浩氣", sentence: "悠悠乎與{顥氣}俱" }
+        ]
+      },
+      {
+        text: "引觴滿酌，頹然就醉，不知日之入。",
+        words: [
+          { word: "引", meaning: "拿起", sentence: "{引}觴滿酌" },
+          { word: "觴", meaning: "酒杯", sentence: "引{觴}滿酌" },
+          { word: "頹然", meaning: "下墜的樣子", sentence: "{頹然}就醉" }
+        ]
+      },
+      {
+        text: "蒼然暮色，自遠而至，至無所見，而猶不欲歸。",
+        words: [
+          { word: "至", meaning: "來到", sentence: "蒼然暮色，自遠而{至}" }
+        ]
+      },
+      {
+        text: "心凝形釋，與萬化冥合。",
+        words: [
+          { word: "凝", meaning: "凝聚", sentence: "心{凝}形釋" },
+          { word: "釋", meaning: "消釋", sentence: "心凝形{釋}" }
+        ]
+      },
+      {
+        text: "然後知吾嚮之未始遊，遊於是乎始，故為之文以志。",
+        words: [
+          { word: "嚮", meaning: "以往", sentence: "知吾{嚮}之未始遊" },
+          { word: "志", meaning: "記錄", sentence: "故為之文以{志}" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "逍遙遊",
+    author: "莊子",
+    paragraphs: [
+      {
+        text: "惠子謂莊子曰：「魏王貽我大瓠之種，我樹之成而實五石。以盛水漿，其堅不能自舉也。剖之以為瓢，則瓠落無所容。非不呺然大也，吾為其無用而掊之。」",
+        words: [
+          { word: "成", meaning: "完成", sentence: "我樹之{成}而實五石" },
+          { word: "實", meaning: "果實", sentence: "我樹之成而{實}五石" },
+          { word: "舉", meaning: "支撐", sentence: "其堅不能自{舉}也" },
+          { word: "剖", meaning: "剖開", sentence: "{剖}之以為瓢" },
+          { word: "瓢", meaning: "勺子", sentence: "剖之以為{瓢}" },
+          { word: "呺然", meaning: "空虛巨大", sentence: "非不{呺然}大也" },
+          { word: "掊", meaning: "砸碎", sentence: "吾為其無用而{掊}之" }
+        ]
+      },
+      {
+        text: "莊子曰：「夫子固拙於用大矣！宋人有善為不龜手之藥者，世世以洴澼絖為事。客聞之，請買其方百金。聚族而謀曰：『我世世為洴澼絖，不過數金；今一朝而鬻技百金，請與之。』客得之，以說吳王。越有難，吳王使之將，冬與越人水戰，大敗越人，裂地而封之。能不龜手一也；或以封，或不免於洴澼絖，則所用之異也。今子有五石之瓠，何不慮以為大樽而浮於江湖，而憂其瓠落無所容，則夫子猶有蓬之心也夫！」",
+        words: [
+          { word: "固", meaning: "確實", sentence: "夫子{固}拙於用大矣" },
+          { word: "拙", meaning: "不擅長", sentence: "夫子固{拙}於用大矣" },
+          { word: "洴澼", meaning: "漂洗", sentence: "世世以{洴澼}絖為事" },
+          { word: "絖", meaning: "棉絮", sentence: "世世以洴澼{絖}為事" },
+          { word: "方", meaning: "藥方", sentence: "請買其{方}百金" },
+          { word: "謀", meaning: "商議", sentence: "聚族而{謀}曰" },
+          { word: "鬻", meaning: "賣出", sentence: "今一朝而{鬻}技百金" },
+          { word: "使", meaning: "命令", sentence: "吳王{使}之將" },
+          { word: "將", meaning: "領兵", sentence: "吳王使之{將}" },
+          { word: "一", meaning: "一樣", sentence: "能不龜手{一}也" },
+          { word: "或", meaning: "有些人", sentence: "{或}以封，或不免於洴澼絖" },
+          { word: "樽", meaning: "腰舟", sentence: "何不慮以為大{樽}而浮於江湖" },
+          { word: "蓬", meaning: "蒙蔽", sentence: "則夫子猶有{蓬}之心也夫" }
+        ]
+      },
+      {
+        text: "惠子謂莊子曰：「吾有大樹，人謂之樗；其大本擁腫而不中繩墨，其小枝卷曲而不中規矩。立之塗，匠者不顧。今子之言，大而無用，眾所同去也。」",
+        words: [
+          { word: "立", meaning: "樹立", sentence: "{立}之塗，匠者不顧" },
+          { word: "塗", meaning: "道路", sentence: "立之{塗}，匠者不顧" }
+        ]
+      },
+      {
+        text: "莊子曰：「子獨不見狸狌乎？卑身而伏，以候敖者；東西跳梁，不辟高下，中於機辟，死於罔罟。今夫斄牛，其大若垂天之雲；此能為大矣，而不能執鼠。今子有大樹，患其無用，何不樹之於無何有之鄉，廣莫之野，彷徨乎無為其側，逍遙乎寢卧其下；不夭斤斧，物無害者。無所可用，安所困苦哉？」",
+        words: [
+          { word: "獨", meaning: "難道", sentence: "子{獨}不見狸狌乎" },
+          { word: "卑身", meaning: "低身", sentence: "{卑身}而伏" },
+          { word: "伏", meaning: "趴下", sentence: "卑身而{伏}" },
+          { word: "候", meaning: "等候", sentence: "以{候}敖者" },
+          { word: "跳梁", meaning: "跳躍", sentence: "東西{跳梁}" },
+          { word: "辟", meaning: "避開", sentence: "不{辟}高下" },
+          { word: "中", meaning: "踩進", sentence: "{中}於機辟" },
+          { word: "機辟", meaning: "捕獸器", sentence: "中於{機辟}" },
+          { word: "罔罟", meaning: "捕網", sentence: "死於{罔罟}" },
+          { word: "能", meaning: "能夠", sentence: "此{能}為大矣" },
+          { word: "執", meaning: "捕捉", sentence: "而不能{執}鼠" },
+          { word: "無何有", meaning: "一無所有", sentence: "何不樹之於{無何有}之鄉" },
+          { word: "廣莫", meaning: "遼闊", sentence: "{廣莫}之野" },
+          { word: "彷徨", meaning: "徘徊", sentence: "{彷徨}乎無為其側" },
+          { word: "安", meaning: "怎會有", sentence: "{安}所困苦哉" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: "六國論",
+    author: "蘇洵",
+    paragraphs: [
+      {
+        text: "六國破滅，非兵不利，戰不善，弊在賂秦。賂秦而力虧，破滅之道也。或曰：「六國互喪，率賂秦耶？」曰：「不賂者以賂者喪。蓋失強援，不能獨完，故曰『弊在賂秦』也。」",
+        words: [
+          { word: "兵", meaning: "兵器", sentence: "非{兵}不利" },
+          { word: "善", meaning: "優勝", sentence: "戰不{善}" },
+          { word: "力", meaning: "國力", sentence: "賂秦而{力}虧" },
+          { word: "虧", meaning: "虧損", sentence: "賂秦而力{虧}" },
+          { word: "道", meaning: "原因", sentence: "破滅之{道}也" },
+          { word: "或", meaning: "有的人", sentence: "{或}曰" },
+          { word: "完", meaning: "保存", sentence: "不能獨{完}" }
+        ]
+      },
+      {
+        text: "秦以攻取之外，小則獲邑，大則得城，較秦之所得與戰勝而得者，其實百倍；諸侯之所亡與戰敗而亡者，其實亦百倍。則秦之所大欲，諸侯之所大患，固不在戰矣。思厥先祖父，暴霜露，斬荊棘，以有尺寸之地。子孫視之不甚惜，舉以予人，如棄草芥。今日割五城，明日割十城，然後得一夕安寢，起視四境，而秦兵又至矣。然則諸侯之地有限，暴秦之欲無厭，奉之彌繁，侵之愈急，故不戰而強弱勝負已判矣。至於顛覆，理固宜然。古人云：「以地事秦，猶抱薪救火，薪不盡，火不滅。」此言得之。",
+        words: [
+          { word: "攻取", meaning: "戰爭", sentence: "秦以{攻取}之外" },
+          { word: "固", meaning: "本來就", sentence: "{固}不在戰矣" },
+          { word: "厥", meaning: "其", sentence: "思{厥}先祖父" },
+          { word: "舉", meaning: "全部", sentence: "{舉}以予人" },
+          { word: "厭", meaning: "滿足", sentence: "暴秦之欲無{厭}" }
+        ]
+      },
+      {
+        text: "齊人未嘗賂秦，終繼五國遷滅，何哉？與嬴而不助五國也。五國既喪，齊亦不免矣。燕趙之君，始有遠略，能守其土，義不賂秦。是故燕雖小國而後亡，斯用兵之效也。至丹以荊卿為計，始速禍焉。趙嘗五戰于秦，二敗而三勝，後秦擊趙者再，李牧連卻之。洎牧以讒誅，邯鄲為郡，惜其用武而不終也。且燕趙處秦革滅殆盡之際，可謂智力孤危，戰敗而亡，誠不得已。向使三國各愛其地，齊人勿附於秦，刺客不行，良將猶在，則勝負之數，存亡之理，當與秦相較，或未易量。",
+        words: [
+          { word: "與", meaning: "結交", sentence: "{與}嬴而不助五國也" },
+          { word: "義", meaning: "道義", sentence: "{義}不賂秦" },
+          { word: "斯", meaning: "此", sentence: "{斯}用兵之效也" },
+          { word: "卻", meaning: "擊退", sentence: "李牧連{卻}之" },
+          { word: "洎", meaning: "直至", sentence: "{洎}牧以讒誅" },
+          { word: "終", meaning: "最終", sentence: "惜其用武而不{終}也" },
+          { word: "行", meaning: "實行", sentence: "刺客不{行}" },
+          { word: "當", meaning: "假如", sentence: "{當}與秦相較" },
+          { word: "量", meaning: "測量", sentence: "或未易{量}" }
+        ]
+      },
+      {
+        text: "嗚呼！以賂秦之地，封天下之謀臣；以事秦之心，禮天下之奇才；幷力西嚮，則吾恐秦人食之不得下嚥也。悲夫！有如此之勢，而為秦人積威之所劫，日削月割，以趨於亡。為國者無使為積威之所劫哉！",
+        words: [
+          { word: "封", meaning: "分封", sentence: "{封}天下之謀臣" },
+          { word: "幷", meaning: "合力", sentence: "{幷}力西嚮" },
+          { word: "劫", meaning: "威脅", sentence: "而為秦人積威之所{劫}" }
+        ]
+      },
+      {
+        text: "夫六國與秦皆諸侯，其勢弱於秦，而猶有可以不賂而勝之之勢；茍以天下之大，而從六國破亡之故事，是又在六國下矣！",
+        words: [
+          { word: "從", meaning: "跟從", sentence: "而{從}六國破亡之故事" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 9,
+    title: "岳陽樓記",
+    author: "范仲淹",
+    paragraphs: [
+      {
+        text: "慶曆四年春，滕子京謫守巴陵郡。越明年，政通人和，百廢具興。乃重修岳陽樓，增其舊制，刻唐賢、今人詩賦於其上；屬予作文以記之。",
+        words: [
+          { word: "謫", meaning: "貶謫", sentence: "滕子京{謫}守巴陵郡" },
+          { word: "守", meaning: "太守", sentence: "滕子京謫{守}巴陵郡" },
+          { word: "越", meaning: "到了", sentence: "{越}明年" },
+          { word: "通", meaning: "通暢", sentence: "政{通}人和" },
+          { word: "和", meaning: "和樂", sentence: "政通人{和}" },
+          { word: "具", meaning: "全部", sentence: "百廢{具}興" },
+          { word: "乃", meaning: "於是", sentence: "{乃}重修岳陽樓" },
+          { word: "增", meaning: "擴大", sentence: "{增}其舊制" },
+          { word: "制", meaning: "規模", sentence: "增其舊{制}" },
+          { word: "屬", meaning: "囑託", sentence: "{屬}予作文以記之" }
+        ]
+      },
+      {
+        text: "予觀夫巴陵勝狀，在洞庭一湖。銜遠山，吞長江，浩浩湯湯，橫無際涯；朝暉夕陰，氣象萬千。此則岳陽樓之大觀也，前人之述備矣。然則北通巫峽，南極瀟湘，遷客騷人，多會於此，覽物之情，得無異乎？",
+        words: [
+          { word: "勝", meaning: "美", sentence: "予觀夫巴陵{勝}狀" },
+          { word: "銜", meaning: "含著", sentence: "{銜}遠山" },
+          { word: "暉", meaning: "日光", sentence: "朝{暉}夕陰" },
+          { word: "備", meaning: "完備", sentence: "前人之述{備}矣" },
+          { word: "遷客", meaning: "貶謫的人", sentence: "{遷客}騷人" },
+          { word: "騷人", meaning: "詩人", sentence: "遷客{騷人}" }
+        ]
+      },
+      {
+        text: "若夫霪雨霏霏，連月不開；陰風怒號，濁浪排空；日星隱耀，山岳潛形；商旅不行，檣傾楫摧；薄暮冥冥，虎嘯猿啼。登斯樓也，則有去國懷鄉，憂讒畏譏，滿目蕭然，感極而悲者矣。",
+        words: [
+          { word: "若夫", meaning: "至於", sentence: "{若夫}霪雨霏霏" },
+          { word: "霪", meaning: "久", sentence: "若夫{霪}雨霏霏" },
+          { word: "霏霏", meaning: "細密", sentence: "若夫霪雨{霏霏}" },
+          { word: "開", meaning: "放晴", sentence: "連月不{開}" },
+          { word: "號", meaning: "呼號", sentence: "陰風怒{號}" },
+          { word: "排", meaning: "衝上", sentence: "濁浪{排}空" },
+          { word: "潛", meaning: "隱藏", sentence: "山岳{潛}形" },
+          { word: "檣", meaning: "船桅", sentence: "{檣}傾楫摧" },
+          { word: "楫", meaning: "船槳", sentence: "檣傾{楫}摧" },
+          { word: "薄", meaning: "迫近", sentence: "{薄}暮冥冥" },
+          { word: "冥冥", meaning: "昏暗", sentence: "薄暮{冥冥}" },
+          { word: "去", meaning: "離開", sentence: "{去}國懷鄉" },
+          { word: "國", meaning: "國都", sentence: "去{國}懷鄉" },
+          { word: "讒", meaning: "中傷", sentence: "憂{讒}畏譏" },
+          { word: "譏", meaning: "非議", sentence: "憂讒畏{譏}" },
+          { word: "蕭然", meaning: "蕭條冷落", sentence: "滿目{蕭然}" }
+        ]
+      },
+      {
+        text: "至若春和景明，波瀾不驚，上下天光，一碧萬頃；沙鷗翔集，錦鱗游泳；岸芷汀蘭，郁郁青青。而或長煙一空，皓月千里，浮光躍金，靜影沉璧；漁歌互答，此樂何極！登斯樓也，則有心曠神怡，寵辱皆忘，把酒臨風，其喜洋洋者矣。",
+        words: [
+          { word: "和", meaning: "和暖", sentence: "春{和}景明" },
+          { word: "景", meaning: "日光", sentence: "春和{景}明" },
+          { word: "明", meaning: "照耀", sentence: "春和景{明}" },
+          { word: "瀾", meaning: "波濤", sentence: "波{瀾}不驚" },
+          { word: "驚", meaning: "起", sentence: "波瀾不{驚}" },
+          { word: "碧", meaning: "青綠色", sentence: "一{碧}萬頃" },
+          { word: "汀", meaning: "水邊平地", sentence: "岸芷{汀}蘭" },
+          { word: "郁郁", meaning: "香氣濃郁", sentence: "{郁郁}青青" },
+          { word: "青青", meaning: "茂盛", sentence: "郁郁{青青}" },
+          { word: "或", meaning: "有時", sentence: "而{或}長煙一空" },
+          { word: "一空", meaning: "消散", sentence: "而或長煙{一空}" },
+          { word: "皓月", meaning: "明月", sentence: "{皓月}千里" },
+          { word: "璧", meaning: "碧玉", sentence: "靜影沉{璧}" },
+          { word: "臨", meaning: "面對", sentence: "把酒{臨}風" }
+        ]
+      },
+      {
+        text: "嗟夫！予嘗求古仁人之心，或異二者之為。何哉？不以物喜，不以己悲。居廟堂之高，則憂其民；處江湖之遠，則憂其君。是進亦憂，退亦憂，然則何時而樂耶？其必曰：「先天下之憂而憂，後天下之樂而樂」歟！噫！微斯人，吾誰與歸！",
+        words: [
+          { word: "嘗", meaning: "曾經", sentence: "予{嘗}求古仁人之心" },
+          { word: "廟堂", meaning: "朝廷", sentence: "居{廟堂}之高" },
+          { word: "微", meaning: "沒有", sentence: "{微}斯人" },
+          { word: "歸", meaning: "歸從", sentence: "吾誰與{歸}" }
+        ]
+      }
+    ]
+  }
+];
+
+/* ═══════════════════════════════════════
+   APP STATE
+   ═══════════════════════════════════════ */
+let allQuestions = [];
+let currentQuestions = [];
+let currentIndex = 0;
+let correctCount = 0;
+let wrongItems = [];
+let totalAttempted = 0;
+let totalCorrectEver = 0;
+
+// Load stats from localStorage
+try {
+  const saved = JSON.parse(localStorage.getItem('dse_stats') || '{}');
+  totalAttempted = saved.totalAttempted || 0;
+  totalCorrectEver = saved.totalCorrectEver || 0;
+} catch(e) {}
+
+/* ═══════════════════════════════════════
+   BUILD QUESTIONS FROM DATA
+   ═══════════════════════════════════════ */
+function buildAllQuestions() {
+  allQuestions = [];
+  for (const essay of ESSAYS) {
+    for (const para of essay.paragraphs) {
+      for (const w of para.words) {
+        allQuestions.push({
+          essayId: essay.id,
+          essayTitle: essay.title,
+          essayAuthor: essay.author,
+          sentence: w.sentence,
+          word: w.word,
+          meaning: w.meaning,
+          fullSentence: para.text
+        });
+      }
+    }
+  }
+}
+
+/* ═══════════════════════════════════════
+   SEMANTIC DISTRACTOR GROUPS
+   Each group contains meanings that are similar enough to be
+   plausible wrong answers for each other.
+   ═══════════════════════════════════════ */
+const MEANING_GROUPS = [
+  // 器具 / 容器 / 物件
+  ["車", "酒杯", "勺子", "席子", "腰舟", "蟹鉗", "碧玉", "船桅", "船槳", "兵器", "捕獸器", "捕網", "鼎", "弓箭", "盾牌"],
+  // 材料 / 原料
+  ["棉絮", "粗布", "藥方", "絲綢", "果實", "細土", "染料", "木材", "麻布"],
+  // 地形 / 地理
+  ["小土丘", "小山丘", "深水之處", "水邊平地", "地底深處的水", "山谷", "沼澤", "平原", "深淵"],
+  // 場所 / 建築
+  ["住所", "朝廷", "國都", "道路", "間道", "路程", "宮殿", "城邑", "官府"],
+  // 動物
+  ["駿馬", "劣馬", "野馬", "猛獸", "家畜", "牛羊", "蛟龍"],
+  // 加工 / 破壞動作
+  ["用火烤使彎曲", "砍伐", "雕刻", "剖開", "砸碎", "分開", "切割", "打磨", "鍛造", "踐踏"],
+  // 水 / 渡相關動作
+  ["橫渡", "漂洗", "浸泡", "沖刷", "消散", "衝上"],
+  // 軍事動作
+  ["攻取", "擊退", "領兵", "合力", "進攻", "防守", "圍攻", "戰爭"],
+  // 官職 / 政治動作
+  ["貶謫", "晉升", "授予", "分封", "挑選", "罷免", "任命", "降職"],
+  // 身體姿態
+  ["張腿而坐", "低身", "趴下", "依靠", "跪下", "俯身", "蹲下", "站立"],
+  // 視覺 / 觀看
+  ["斜視", "回頭", "指點", "指出", "展示", "凝視", "俯視", "仰望"],
+  // 聲音 / 言語攻擊
+  ["呵斥", "呼號", "呼喝", "中傷", "非議", "嘆息", "怒罵", "低語"],
+  // 移動方式
+  ["徐徐", "漫無目的", "徘徊", "跳躍", "急速", "緩慢", "遊覽", "奔跑"],
+  // 方向 / 到達
+  ["迫近", "倒退", "避開", "沿着", "調轉方向", "來到", "離開", "跟從", "踩進", "歸從"],
+  // 教育 / 學問
+  ["學習", "教授", "學問", "學術技藝", "經書課業", "文辭停頓處", "從師學習的風氣", "從師之道"],
+  // 道理 / 準則
+  ["道理", "原因", "道義", "法律規條", "準則", "義理", "規矩"],
+  // 時間 — 頻率 / 過去
+  ["經常", "以往", "曾經", "本來", "早", "久", "從前", "偶爾", "間中"],
+  // 時間 — 節點 / 終結
+  ["直至", "最終", "到了", "終於", "此後", "隨後", "開始"],
+  // 空間 / 形態描述
+  ["密集", "遼闊", "曲折", "深峻", "深陷", "空虛巨大", "寬廣", "狹窄", "高聳"],
+  // 天氣 / 氛圍
+  ["蕭條冷落", "昏暗", "細密", "放晴", "和暖", "陰沉", "晴朗", "濃霧"],
+  // 負面情緒
+  ["驚恐", "害怕", "痛心", "遺憾", "又驚又憤怒", "歡心", "憂傷", "悲痛"],
+  // 正面品質
+  ["擅長", "善良", "公平", "高明", "信實", "忠良", "完備", "能夠", "勤勉", "優勝"],
+  // 負面品質 / 態度
+  ["傲慢", "浮躁", "不屑", "怠慢", "奉承", "拙劣", "不擅長", "不才", "蒙蔽", "愚昧"],
+  // 才智 / 心性
+  ["心智清明", "超凡的智慧", "才智", "品行端正", "志向遠大", "學識淵博", "聰慧"],
+  // 社交動作
+  ["結交", "囑託", "嘉許", "答應", "侍奉", "道歉", "請求", "命令", "商議", "感恩"],
+  // 贈送 / 交易
+  ["送", "送給", "給予", "賣出", "奉上", "白白地", "優厚俸祿"],
+  // 虛詞 — 語氣 / 推測
+  ["難道", "大概", "確實", "竟然", "尚且", "因爲", "怎會有", "豈非", "想必"],
+  // 虛詞 — 連接 / 轉折
+  ["於是", "但是", "至於", "假如", "本來就", "隨便", "因此", "然而", "況且"],
+  // 量 / 代指
+  ["全部", "有些人", "有的人", "有時", "這些", "其", "此", "一樣", "半步", "少量"],
+  // 空間動作 / 包圍
+  ["圍繞", "連接", "隱藏", "含著", "瀰漫", "籠罩", "覆蓋"],
+  // 狀態變化
+  ["凝聚", "消釋", "擴大", "通暢", "和樂", "完成", "消散", "興發", "發揚", "恢復"],
+  // 光 / 色 / 美
+  ["美", "日光", "照耀", "明月", "青綠色", "香氣濃郁", "茂盛", "明亮", "燦爛"],
+  // 持 / 取 / 力
+  ["拿起", "支撐", "捕捉", "背負", "保存", "握住", "放下", "面對"],
+  // 記錄 / 考核
+  ["記錄", "彰顯", "考察", "采納", "衡量", "估計", "測量", "信守承諾"],
+  // 地位 / 身份比較
+  ["超越", "低於", "值得", "近乎", "顯赫", "職位卑下", "地下", "降低身份"],
+  // 重大事件 / 抽象概念
+  ["天子死亡", "關鍵時刻", "節操", "任務", "成果", "復興漢室", "效力", "驅除"],
+  // 國力 / 強弱
+  ["國力", "虧損", "人力疲弱", "物力困乏", "滿足", "充裕", "貧乏", "規模"],
+  // 壓迫 / 對抗
+  ["威脅", "逼迫", "觸犯", "恃著", "仇", "欺騙", "脅迫"],
+  // 情感態度
+  ["堅決", "仔細", "敬畏", "高興", "私下打算", "追念", "憑著"],
+  // 人物 / 身份
+  ["朋友", "貶謫的人", "詩人", "太守", "頭目", "相關官吏", "使者", "謀臣"],
+  // 互相 / 自我
+  ["互相", "自身", "獨自", "各自", "彼此"],
+  // 安居 / 歸屬
+  ["安置", "寄居", "停止", "定居", "棲身", "拘束"],
+  // 善惡 / 道德
+  ["善", "惡", "奸", "做", "實行", "志向", "心思"],
+  // 固定 / 確定
+  ["固定", "一定", "波濤", "起"],
+  // 其他描述
+  ["下墜的樣子", "空閒", "樹立", "強", "懂得", "而已", "一無所有", "小學問", "重要的道理"]
+];
+
+function getDistractors(correctMeaning, essayId) {
+  // 1. Find the semantic group containing the correct meaning
+  const group = MEANING_GROUPS.find(g => g.includes(correctMeaning));
+
+  if (group && group.length >= 4) {
+    const candidates = group.filter(m => m !== correctMeaning);
+    const shuffled = candidates.sort(() => Math.random() - .5);
+    return shuffled.slice(0, 3);
+  }
+
+  // 2. If group too small, supplement with items from nearby groups
+  if (group) {
+    const partial = group.filter(m => m !== correctMeaning)
+                        .sort(() => Math.random() - .5);
+    const needed = 3 - partial.length;
+    const allMeanings = [...new Set(
+      allQuestions.map(q => q.meaning)
+        .filter(m => m !== correctMeaning && !partial.includes(m))
+    )].sort(() => Math.random() - .5);
+    return [...partial, ...allMeanings.slice(0, needed)];
+  }
+
+  // 3. Fallback: pick from all meanings
+  const allMeanings = [...new Set(
+    allQuestions.map(q => q.meaning).filter(m => m !== correctMeaning)
+  )].sort(() => Math.random() - .5);
+  return allMeanings.slice(0, 3);
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ═══════════════════════════════════════
+   RENDER HOME
+   ═══════════════════════════════════════ */
+function renderHome() {
+  // Stats
+  document.getElementById('statTotal').textContent = totalAttempted;
+  document.getElementById('statCorrect').textContent = totalCorrectEver;
+  document.getElementById('statRate').textContent = totalAttempted > 0
+    ? Math.round(totalCorrectEver / totalAttempted * 100) + '%'
+    : '0%';
+
+  // Essay cards
+  const grid = document.getElementById('essayGrid');
+  grid.innerHTML = '';
+
+  for (const essay of ESSAYS) {
+    const wordCount = essay.paragraphs.reduce((s, p) => s + p.words.length, 0);
+    const card = document.createElement('div');
+    card.className = 'essay-card';
+    card.onclick = () => startQuiz(essay.id);
+    card.innerHTML = `
+      <div class="essay-num">${essay.id}</div>
+      <div class="essay-info">
+        <div class="essay-title">${essay.title}</div>
+        <div class="essay-meta">${essay.author}　·　${wordCount} 個字詞</div>
+      </div>
+      <div class="essay-arrow">›</div>
+      <div class="essay-progress" style="width: 0%"></div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+/* ═══════════════════════════════════════
+   START QUIZ
+   ═══════════════════════════════════════ */
+function startQuiz(essayIdOrAll) {
+  buildAllQuestions();
+
+  if (essayIdOrAll === 'all') {
+    currentQuestions = shuffle(allQuestions).slice(0, 20);
+  } else {
+    const pool = allQuestions.filter(q => q.essayId === essayIdOrAll);
+    currentQuestions = shuffle(pool).slice(0, Math.min(pool.length, 15));
+  }
+
+  currentIndex = 0;
+  correctCount = 0;
+  wrongItems = [];
+
+  document.getElementById('homeScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.add('active');
+  document.getElementById('resultScreen').classList.remove('active');
+
+  renderQuestion();
+}
+
+/* ═══════════════════════════════════════
+   RENDER QUESTION
+   ═══════════════════════════════════════ */
+function renderQuestion() {
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+
+  document.getElementById('qCurrent').textContent = currentIndex + 1;
+  document.getElementById('qTotal').textContent = total;
+  document.getElementById('progressFill').style.width = ((currentIndex) / total * 100) + '%';
+
+  document.getElementById('essayBadge').innerHTML = `📜 ${q.essayTitle}（${q.essayAuthor}）`;
+
+  // Build sentence with highlight
+  const sentenceHtml = q.sentence.replace(
+    /\{([^}]+)\}/g,
+    '<span class="highlight-word">$1</span>'
+  );
+  document.getElementById('sentenceText').innerHTML = sentenceHtml;
+
+  // Options
+  const distractors = getDistractors(q.meaning, q.essayId);
+  const options = shuffle([q.meaning, ...distractors]);
+  const labels = ['A', 'B', 'C', 'D'];
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+
+  options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `
+      <span class="option-label">${labels[i]}</span>
+      <span class="option-text">${opt}</span>
+    `;
+    btn.onclick = () => handleAnswer(btn, opt, q.meaning);
+    list.appendChild(btn);
+  });
+
+  // Hide explanation & next
+  document.getElementById('explanation').classList.remove('show');
+  document.getElementById('nextBtn').classList.remove('show');
+
+  // Animate in
+  document.querySelector('.question-area').style.animation = 'none';
+  document.querySelector('.question-area').offsetHeight;
+  document.querySelector('.question-area').style.animation = 'fadeUp .35s ease both';
+}
+
+/* ═══════════════════════════════════════
+   HANDLE ANSWER
+   ═══════════════════════════════════════ */
+function handleAnswer(btn, selected, correct) {
+  const allBtns = document.querySelectorAll('.option-btn');
+  const isCorrect = selected === correct;
+
+  // Disable all buttons
+  allBtns.forEach(b => b.classList.add('disabled'));
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    btn.classList.add('pop');
+    correctCount++;
+    totalCorrectEver++;
+  } else {
+    btn.classList.add('wrong');
+    btn.classList.add('shake');
+    // Show correct answer
+    allBtns.forEach(b => {
+      if (b.querySelector('.option-text').textContent === correct) {
+        b.classList.add('reveal-correct');
+      }
+    });
+    wrongItems.push(currentQuestions[currentIndex]);
+  }
+
+  totalAttempted++;
+  saveStats();
+
+  // Show explanation
+  const q = currentQuestions[currentIndex];
+  const expBody = document.getElementById('explanationBody');
+  expBody.innerHTML = `
+    <span class="word-box">${q.word}</span> 在此處的意思是 <span class="meaning-box">${q.meaning}</span><br><br>
+    <strong>原句：</strong>${q.fullSentence}
+  `;
+
+  setTimeout(() => {
+    document.getElementById('explanation').classList.add('show');
+    document.getElementById('nextBtn').classList.add('show');
+
+    if (currentIndex === currentQuestions.length - 1) {
+      document.getElementById('nextBtn').textContent = '查看結果 →';
+    } else {
+      document.getElementById('nextBtn').innerHTML = '下一題 →';
+    }
+  }, 350);
+}
+
+/* ═══════════════════════════════════════
+   NEXT QUESTION
+   ═══════════════════════════════════════ */
+function nextQuestion() {
+  if (currentIndex >= currentQuestions.length - 1) {
+    showResult();
+    return;
+  }
+  currentIndex++;
+  renderQuestion();
+}
+
+/* ═══════════════════════════════════════
+   SHOW RESULT
+   ═══════════════════════════════════════ */
+function showResult() {
+  document.getElementById('quizScreen').classList.remove('active');
+  document.getElementById('resultScreen').classList.add('active');
+
+  const total = currentQuestions.length;
+  const pct = Math.round(correctCount / total * 100);
+
+  // Animate score ring
+  const ring = document.getElementById('scoreRing');
+  const circumference = 2 * Math.PI * 65; // r=65
+  ring.style.strokeDasharray = circumference;
+  ring.style.strokeDashoffset = circumference;
+
+  setTimeout(() => {
+    ring.style.strokeDashoffset = circumference - (circumference * pct / 100);
+  }, 100);
+
+  document.getElementById('scoreNum').textContent = pct + '%';
+
+  // Title & subtitle
+  let title, subtitle;
+  if (pct >= 90) {
+    title = '太厲害了！🎉';
+    subtitle = `${total} 題中答對了 ${correctCount} 題，幾近完美！`;
+  } else if (pct >= 70) {
+    title = '表現不錯！👏';
+    subtitle = `${total} 題中答對了 ${correctCount} 題，繼續加油！`;
+  } else if (pct >= 50) {
+    title = '尚有進步空間 💪';
+    subtitle = `${total} 題中答對了 ${correctCount} 題，多加練習吧！`;
+  } else {
+    title = '需要多加複習 📖';
+    subtitle = `${total} 題中答對了 ${correctCount} 題，再試一次！`;
+  }
+
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultSubtitle').textContent = subtitle;
+
+  // Wrong answers review
+  const wrongReview = document.getElementById('wrongReview');
+  const retryBtn = document.getElementById('retryBtn');
+
+  if (wrongItems.length > 0) {
+    wrongReview.style.display = 'block';
+    retryBtn.style.display = 'block';
+    const wrongList = document.getElementById('wrongList');
+    wrongList.innerHTML = '';
+    wrongItems.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'wrong-item';
+      div.innerHTML = `
+        <div class="wrong-item-word">${q.word}</div>
+        <div class="wrong-item-meaning">正確答案：${q.meaning}<br>出自《${q.essayTitle}》</div>
+      `;
+      wrongList.appendChild(div);
+    });
+  } else {
+    wrongReview.style.display = 'none';
+    retryBtn.style.display = 'none';
+  }
+}
+
+/* ═══════════════════════════════════════
+   RETRY WRONG
+   ═══════════════════════════════════════ */
+function retryWrong() {
+  if (wrongItems.length === 0) { goHome(); return; }
+  currentQuestions = shuffle([...wrongItems]);
+  currentIndex = 0;
+  correctCount = 0;
+  wrongItems = [];
+
+  document.getElementById('resultScreen').classList.remove('active');
+  document.getElementById('quizScreen').classList.add('active');
+
+  renderQuestion();
+}
+
+/* ═══════════════════════════════════════
+   GO HOME
+   ═══════════════════════════════════════ */
+function goHome() {
+  document.getElementById('quizScreen').classList.remove('active');
+  document.getElementById('resultScreen').classList.remove('active');
+  document.getElementById('homeScreen').classList.remove('hidden');
+  renderHome();
+}
+
+/* ═══════════════════════════════════════
+   SAVE STATS
+   ═══════════════════════════════════════ */
+function saveStats() {
+  try {
+    localStorage.setItem('dse_stats', JSON.stringify({
+      totalAttempted,
+      totalCorrectEver
+    }));
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════
+   KEYBOARD SHORTCUTS
+   ═══════════════════════════════════════ */
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('quizScreen').classList.contains('active')) return;
+
+  const btns = document.querySelectorAll('.option-btn:not(.disabled)');
+  if (e.key === '1' || e.key === 'a' || e.key === 'A') btns[0]?.click();
+  if (e.key === '2' || e.key === 'b' || e.key === 'B') btns[1]?.click();
+  if (e.key === '3' || e.key === 'c' || e.key === 'C') btns[2]?.click();
+  if (e.key === '4' || e.key === 'd' || e.key === 'D') btns[3]?.click();
+
+  if ((e.key === 'Enter' || e.key === ' ') && document.getElementById('nextBtn').classList.contains('show')) {
+    e.preventDefault();
+    nextQuestion();
+  }
+});
+
+/* ═══════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════ */
+buildAllQuestions();
+renderHome();
+</script>
+</body>
+</html>
